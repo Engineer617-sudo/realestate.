@@ -1,0 +1,574 @@
+
+User-agent: *
+Allow: /
+Sitemap: https://eurolana.lt/sitemap.xml
+
+Disallow: /admin/
+Disallow: /private/
+
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eurolana | NT agentūra Klaipėdoje</title>
+  <meta name="description" content="Profesionalios nekilnojamojo turto paslaugos Klaipėdoje. Butų, namų, komercinių patalpų nuoma ir pardavimas.">
+  <meta name="keywords" content="nekilnojamas turtas Klaipėda, butų nuoma, butų pardavimas, NT agentūra">
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://eurolana.lt/">
+  <meta property="og:title" content="Eurolana – NT agentūra Klaipėdoje">
+  <meta property="og:description" content="Butų, namų ir komercinių patalpų nuoma bei pardavimas.">
+  <meta property="og:image" content="https://eurolana.lt/images/og-image.jpg">
+  <!-- Tailwind CSS (production ready – минимизированная версия, но для примера оставим CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Дополнительные стили для галереи и модалок -->
+  <style>
+    /* Плавные переходы для модалки */
+    .modal-transition {
+      transition: opacity 0.2s ease;
+    }
+    /* Скрытие элементов для фильтрации */
+    .property.hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 font-sans antialiased">
+
+  <!-- HEADER -->
+  <header class="bg-white shadow sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto flex justify-between items-center p-4">
+      <!-- Логотип (не заголовок H1) -->
+      <div class="text-xl md:text-2xl font-bold text-blue-600">Eurolana</div>
+
+      <!-- Десктоп навигация -->
+      <nav class="hidden md:flex space-x-6 text-sm font-medium" aria-label="Pagrindinė navigacija">
+        <a href="#home" class="hover:text-blue-600 transition">Pagrindinis</a>
+        <a href="#about" class="hover:text-blue-600 transition">Apie mus</a>
+        <a href="#services" class="hover:text-blue-600 transition">Paslaugos</a>
+        <a href="#properties" class="hover:text-blue-600 transition">Objektai</a>
+        <a href="#team" class="hover:text-blue-600 transition">Komanda</a>
+        <a href="#contact" class="hover:text-blue-600 transition">Kontaktai</a>
+      </nav>
+
+      <!-- Мобильное меню кнопка -->
+      <button id="menuBtn" class="md:hidden text-2xl focus:outline-none" aria-label="Meniu" aria-expanded="false">☰</button>
+    </div>
+
+    <!-- Мобильное меню (скрыто) -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+      <nav class="flex flex-col p-4 space-y-3" aria-label="Mobilus meniu">
+        <a href="#home" class="hover:text-blue-600">Pagrindinis</a>
+        <a href="#about" class="hover:text-blue-600">Apie mus</a>
+        <a href="#services" class="hover:text-blue-600">Paslaugos</a>
+        <a href="#properties" class="hover:text-blue-600">Objektai</a>
+        <a href="#team" class="hover:text-blue-600">Komanda</a>
+        <a href="#contact" class="hover:text-blue-600">Kontaktai</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SEARCH – čia yra H1 -->
+  <section id="home" class="bg-gradient-to-br from-blue-100 to-blue-50 py-16 text-center px-4">
+    <div class="max-w-4xl mx-auto">
+      <h1 class="text-3xl md:text-5xl font-bold mb-4 text-gray-800">Nekilnojamas turtas Klaipėdoje</h1>
+      <p class="mb-10 text-lg text-gray-600">Butų, namų ir komercinių patalpų nuoma bei pardavimas</p>
+
+      <!-- Filtravimo forma -->
+      <div class="flex flex-col md:flex-row justify-center gap-3">
+        <select id="deal" class="p-3 rounded border border-gray-300 focus:ring-2 focus:ring-blue-400 w-full" aria-label="Sandorio tipas">
+          <option value="all">Visos sandorio rūšys</option>
+          <option value="rent">Nuoma</option>
+          <option value="sale">Pardavimas</option>
+        </select>
+
+        <select id="type" class="p-3 rounded border border-gray-300 focus:ring-2 focus:ring-blue-400 w-full" aria-label="Turto tipas">
+          <option value="all">Visi tipai</option>
+          <option value="apartment">Butas</option>
+          <option value="house">Namas</option>
+          <option value="commercial">Komercinės patalpos</option>
+        </select>
+
+        <select id="rooms" class="p-3 rounded border border-gray-300 focus:ring-2 focus:ring-blue-400 w-full" aria-label="Kambarių skaičius">
+          <option value="all">Visi kambariai</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4+">4+</option>
+        </select>
+
+        <button id="filterBtn" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded w-full md:w-auto transition font-semibold">Ieškoti</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="max-w-6xl mx-auto py-16 px-6 text-center">
+    <h2 class="text-2xl md:text-3xl font-bold mb-6 text-gray-800">Apie mus</h2>
+    <p class="text-gray-600 max-w-3xl mx-auto leading-relaxed">
+      „Eurolana“ – profesionali nekilnojamojo turto agentūra Klaipėdoje. Specializuojamės butų, namų ir komercinių patalpų nuomoje bei pardavime. Dirbame su nedideliu portfeliu (~20 objektų), todėl galime skirti daugiau dėmesio kiekvienam klientui.
+    </p>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="bg-blue-50 py-16 px-6">
+    <div class="max-w-6xl mx-auto text-center">
+      <h2 class="text-2xl md:text-3xl font-bold mb-12 text-gray-800">Paslaugos</h2>
+      <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-8">
+        <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-lg transition">
+          <h3 class="text-lg font-semibold mb-3 text-blue-600">Turto nuoma</h3>
+          <p class="text-gray-600">Nuomininkų paieška, sutarčių ruošimas ir nuomos administravimas.</p>
+        </div>
+        <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-lg transition">
+          <h3 class="text-lg font-semibold mb-3 text-blue-600">Turto pardavimas</h3>
+          <p class="text-gray-600">Profesionali turto reklama, derybos ir pagalba per visą pardavimo procesą.</p>
+        </div>
+        <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-lg transition">
+          <h3 class="text-lg font-semibold mb-3 text-blue-600">Turto vertinimas</h3>
+          <p class="text-gray-600">Padedame nustatyti realią rinkos kainą, remiantis naujausiais duomenimis.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROPERTIES GRID -->
+  <section id="properties" class="max-w-7xl mx-auto py-16 px-6">
+    <h2 class="text-2xl md:text-3xl font-bold text-center mb-12 text-gray-800">Objektai</h2>
+    <div id="propertyGrid" class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      <!-- Objektai užkraunami iš JS, bet pradžiai įdėsime keletą pavyzdžių -->
+    </div>
+    <p id="noResults" class="text-center text-gray-500 mt-8 hidden">Pagal jūsų kriterijus objektų nerasta.</p>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team" class="bg-blue-50 py-16 px-6">
+    <div class="max-w-6xl mx-auto text-center">
+      <h2 class="text-2xl md:text-3xl font-bold mb-12 text-gray-800">Mūsų komanda</h2>
+      <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-8">
+        <div class="bg-white p-6 rounded-xl shadow-md">
+          <img src="https://"NT brokeris" class="mx-auto rounded-full w-32 h-32 object-cover mb-4">
+          <h3 class="font-semibold text-lg">NT brokeris</h3>
+          <p class="text-gray-500 mb-2">+370 61811306</p>
+          <div class="flex justify-center gap-2">
+            <a href="tel:+37061811306" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded text-sm transition">Skambinti</a>
+            <a href="https://wa.me/37069818658" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded text-sm transition">WhatsApp</a>
+          </div>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow-md">
+          <img src="https://"NT konsultantas" class="mx-auto rounded-full w-32 h-32 object-cover mb-4">
+          <h3 class="font-semibold text-lg">NT konsultantas</h3>
+          <p class="text-gray-500">+370 61811306</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow-md">
+          <img src="https://"Nuomos vadybininkas" class="mx-auto rounded-full w-32 h-32 object-cover mb-4">
+          <h3 class="font-semibold text-lg">Nuomos vadybininkas</h3>
+          <p class="text-gray-500">+370 61811306</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="py-16 bg-white px-6">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-2xl md:text-3xl font-bold mb-8 text-gray-800">Kontaktai</h2>
+      <address class="not-italic text-gray-600">
+        <p>Taikos pr. 82, Klaipėda</p>
+        <p>Tel.: <a href="tel:+37061234567" class="text-blue-600 hover:underline">+370 612 34567</a></p>
+        <p>El. paštas: <a href="mailto:eurolana@gmail.com" class="text-blue-600 hover:underline">eurolana@gmail.com</a></p>
+      </address>
+
+      <!-- Žemėlapis (iframe) -->
+      <div class="my-8">
+        <iframe class="w-full h-64 rounded-lg shadow" src="https://maps.google.com/maps?q=Klaipeda%20Taikos%20pr%201&t=&z=13&ie=UTF8&iwloc=&output=embed" title="Žemėlapis" loading="lazy"></iframe>
+      </div>
+
+      <!-- Forma naudoja Formspree (pakeiskite savo form ID) -->
+      <form action="https://formspree.io/f/xyzylqpl" method="POST" class="grid md:grid-cols-2 gap-4 text-left">
+        <div>
+          <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Vardas *</label>
+          <input type="text" id="name" name="name" required class="w-full p-3 border border-gray-300 rounded focus:ring-blue-500 focus:border-blue-500">
+        </div>
+        <div>
+          <label for="email" class="block text-sm font-medium text-gray-700 mb-1">El. paštas *</label>
+          <input type="email" id="email" name="email" required class="w-full p-3 border border-gray-300 rounded focus:ring-blue-500 focus:border-blue-500">
+        </div>
+        <div class="md:col-span-2">
+          <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Žinutė *</label>
+          <textarea id="message" name="message" rows="4" required class="w-full p-3 border border-gray-300 rounded focus:ring-blue-500 focus:border-blue-500"></textarea>
+        </div>
+        <div class="md:col-span-2">
+          <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded transition">Siųsti žinutę</button>
+        </div>
+        <p class="text-xs text-gray-500 md:col-span-2">* Privalomi laukai. Siųsdami sutinkate su privatumo politika.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- MODAL FOR PROPERTY DETAILS -->
+  <div id="propertyModal" class="fixed inset-0 bg-black bg-opacity-60 hidden items-center justify-center p-4 z-50" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+      <div class="relative">
+        <!-- Galerijos paveikslėlis -->
+        <img id="modalImage" src="" alt="Objekto nuotrauka" class="w-full h-64 object-cover">
+        <button id="prevImgBtn" class="absolute left-2 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-75 hover:bg-opacity-100 rounded-full w-10 h-10 flex items-center justify-center text-2xl shadow" aria-label="Ankstesnė nuotrauka">‹</button>
+        <button id="nextImgBtn" class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-75 hover:bg-opacity-100 rounded-full w-10 h-10 flex items-center justify-center text-2xl shadow" aria-label="Kita nuotrauka">›</button>
+      </div>
+      <div class="p-6">
+        <h3 id="modalTitle" class="text-2xl font-bold mb-2">Butas</h3>
+        <p id="modalDescription" class="text-gray-600 mb-4">Aprašymas</p>
+        <div class="grid grid-cols-2 gap-3 text-sm mb-4">
+          <p><span class="font-semibold">Plotas:</span> <span id="modalArea"></span></p>
+          <p><span class="font-semibold">Kambariai:</span> <span id="modalRooms"></span></p>
+          <p><span class="font-semibold">Aukštas:</span> <span id="modalFloor"></span></p>
+          <p><span class="font-semibold">Kaina:</span> <span id="modalPrice"></span></p>
+        </div>
+        <div class="flex gap-3">
+          <a href="tel:+37061234567" id="callBtn" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded transition">Skambinti</a>
+          <a href="https://wa.me/37061234567" id="whatsappBtn" class="bg-green-500 hover:bg-green-600 text-white px-5 py-2 rounded transition">WhatsApp</a>
+        </div>
+        <button id="closeModalBtn" class="mt-5 text-gray-500 hover:text-gray-700 text-sm">Uždaryti</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a href="https://wa.me/37061234567" class="fixed bottom-5 right-5 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-lg z-30 flex items-center justify-center w-14 h-14" aria-label="WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8">
+      <path d="M12 2C6.48 2 2 6.48 2 12c0 1.97.51 3.83 1.42 5.46L2.05 21.5l4.13-1.33C7.8 20.88 9.84 21.5 12 21.5c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.56 0-3.03-.44-4.28-1.21l-.3-.18-2.46.79.8-2.4-.2-.32C5.44 16.06 5 14.57 5 13c0-3.86 3.14-7 7-7s7 3.14 7 7-3.14 7-7 7z"/>
+    </svg>
+  </a>
+
+  <!-- ADMIN BUTTON (simple) -->
+  <button id="adminBtn" class="fixed bottom-5 left-5 bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 rounded-full shadow-lg z-30 flex items-center gap-2" aria-label="Admin panelė">
+    <span>⚙️ Admin</span>
+  </button>
+
+  <!-- ADMIN PANEL MODAL -->
+  <div id="adminPanel" class="fixed inset-0 bg-black bg-opacity-60 hidden items-center justify-center p-4 z-50" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="bg-white rounded-xl max-w-md w-full p-6">
+      <h3 id="adminTitle" class="text-xl font-bold mb-4">Pridėti naują objektą</h3>
+      <div class="space-y-3">
+        <input type="text" id="a_title" placeholder="Pavadinimas" class="w-full p-3 border rounded" required>
+        <select id="a_deal" class="w-full p-3 border rounded">
+          <option value="rent">Nuoma</option>
+          <option value="sale">Pardavimas</option>
+        </select>
+        <select id="a_type" class="w-full p-3 border rounded">
+          <option value="apartment">Butas</option>
+          <option value="house">Namas</option>
+          <option value="commercial">Komercinės patalpos</option>
+        </select>
+        <input type="number" id="a_rooms" placeholder="Kambarių skaičius" min="0" class="w-full p-3 border rounded" required>
+        <input type="text" id="a_price" placeholder="Kaina (pvz., 550 € / mėn)" class="w-full p-3 border rounded" required>
+        <input type="text" id="a_area" placeholder="Plotas (pvz., 60 m²)" class="w-full p-3 border rounded">
+        <input type="text" id="a_floor" placeholder="Aukštas" class="w-full p-3 border rounded">
+        <textarea id="a_description" placeholder="Trumpas aprašymas" rows="3" class="w-full p-3 border rounded"></textarea>
+      </div>
+      <div class="flex gap-3 mt-4">
+        <button id="addPropertyBtn" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded transition">Pridėti</button>
+        <button id="closeAdminBtn" class="bg-gray-300 hover:bg-gray-400 px-4 py-2 rounded transition">Uždaryti</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-gray-900 text-white text-center py-6 mt-10">
+    <p>© 2025 Eurolana. Visos teisės saugomos.</p>
+  </footer>
+
+  <script>
+    (function() {
+      // ---------- Duomenys (objektai) ----------
+      const properties = [
+        {
+          id: 1,
+          title: '2 kambarių butas centre',
+          description: 'Šviesus, renovuotas butas pačiame Klaipėdos centre. Puikus susisiekimas, netoli jūra.',
+          area: '60 m²',
+          rooms: 2,
+          floor: '3/5',
+          price: '550 € / mėn',
+          deal: 'rent',
+          type: 'apartment',
+          images: [
+            'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&auto=format',
+            'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&auto=format',
+            'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&auto=format'
+          ]
+        },
+        {
+          id: 2,
+          title: 'Namas Klaipėdos rajone',
+          description: 'Erdvus namas su dideliu sklypu, puikiai tinka šeimai. Rami vieta, gamta.',
+          area: '120 m²',
+          rooms: 4,
+          floor: '2 aukštų',
+          price: '195 000 €',
+          deal: 'sale',
+          type: 'house',
+          images: [
+            'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&auto=format',
+            'https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&auto=format'
+          ]
+        },
+        {
+          id: 3,
+          title: 'Biuro patalpos',
+          description: 'Moderniai įrengtas biuro plotas verslo centre. Puikiai tinka įmonei.',
+          area: '80 m²',
+          rooms: 0,
+          floor: '2',
+          price: '1 200 € / mėn',
+          deal: 'rent',
+          type: 'commercial',
+          images: [
+            'https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&auto=format',
+            'https://images.unsplash.com/photo-1497366754035-8c2e5b9f9e6c?w=800&auto=format'
+          ]
+        },
+        {
+          id: 4,
+          title: '1 kambario butas',
+          description: 'Jaukus butas naujos statybos name. Puikiai tinka studentui ar jaunam specialistui.',
+          area: '35 m²',
+          rooms: 1,
+          floor: '2/4',
+          price: '380 € / mėn',
+          deal: 'rent',
+          type: 'apartment',
+          images: [
+            'https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800&auto=format'
+          ]
+        }
+      ];
+
+      // ---------- Pagalbinės funkcijos ----------
+      function escapeHTML(str) {
+        if (!str) return '';
+        return String(str).replace(/[&<>"]/g, function(m) {
+          if (m === '&') return '&amp;';
+          if (m === '<') return '&lt;';
+          if (m === '>') return '&gt;';
+          if (m === '"') return '&quot;';
+          return m;
+        });
+      }
+
+      // Renders the property grid
+      function renderProperties(filteredProperties = properties) {
+        const grid = document.getElementById('propertyGrid');
+        const noResults = document.getElementById('noResults');
+        if (filteredProperties.length === 0) {
+          grid.innerHTML = '';
+          noResults.classList.remove('hidden');
+          return;
+        }
+        noResults.classList.add('hidden');
+        grid.innerHTML = filteredProperties.map(p => {
+          const img = p.images && p.images.length > 0 ? p.images[0] : 'https://via.placeholder.com/400x250?text=No+Image';
+          return `
+            <div class="property bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition" 
+                 data-id="${p.id}" data-type="${p.type}" data-deal="${p.deal}" data-rooms="${p.rooms}">
+              <img src="${escapeHTML(img)}" alt="${escapeHTML(p.title)}" class="w-full h-48 object-cover" loading="lazy">
+              <div class="p-4">
+                <h3 class="font-semibold text-lg">${escapeHTML(p.title)}</h3>
+                <p class="text-gray-500 text-sm">${escapeHTML(p.area)} • Klaipėda</p>
+                <p class="text-blue-600 font-bold mt-2">${escapeHTML(p.price)}</p>
+                <button data-id="${p.id}" class="view-btn mt-3 text-blue-600 hover:text-blue-800 text-sm font-medium">Peržiūrėti</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Filtravimas
+      function filterProperties() {
+        const deal = document.getElementById('deal').value;
+        const type = document.getElementById('type').value;
+        const rooms = document.getElementById('rooms').value;
+
+        const filtered = properties.filter(p => {
+          if (deal !== 'all' && p.deal !== deal) return false;
+          if (type !== 'all' && p.type !== type) return false;
+          if (rooms !== 'all') {
+            if (rooms === '4+') {
+              if (p.rooms < 4) return false;
+            } else {
+              if (p.rooms != rooms) return false; // lyginam kaip skaičius
+            }
+          }
+          return true;
+        });
+        renderProperties(filtered);
+      }
+
+      // ---------- MODAL VALDYMAS ----------
+      let currentProperty = null;
+      let currentImageIndex = 0;
+
+      function openModal(propertyId) {
+        const prop = properties.find(p => p.id == propertyId);
+        if (!prop) return;
+        currentProperty = prop;
+        currentImageIndex = 0;
+        updateModalContent();
+        document.getElementById('propertyModal').classList.remove('hidden');
+        document.getElementById('propertyModal').classList.add('flex');
+        document.body.style.overflow = 'hidden'; // užkirsti slinkimą
+      }
+
+      function updateModalContent() {
+        if (!currentProperty) return;
+        const p = currentProperty;
+        document.getElementById('modalTitle').textContent = p.title;
+        document.getElementById('modalDescription').textContent = p.description || '';
+        document.getElementById('modalArea').textContent = p.area || '—';
+        document.getElementById('modalRooms').textContent = p.rooms;
+        document.getElementById('modalFloor').textContent = p.floor || '—';
+        document.getElementById('modalPrice').textContent = p.price;
+        // Nustatyti paveikslėlį
+        const imgElement = document.getElementById('modalImage');
+        imgElement.src = p.images && p.images.length > 0 ? p.images[currentImageIndex] : 'https://via.placeholder.com/800x400?text=No+Image';
+        imgElement.alt = p.title;
+        // Mygtukų nuorodos (telefonas ir whatsapp) – galima pakeisti jei reikia
+        document.getElementById('callBtn').href = `tel:+37061234567`; // čia galima dinamiškai pagal agentą
+        document.getElementById('whatsappBtn').href = `https://wa.me/37061234567?text=${encodeURIComponent('Sveiki, domiuosi objektu: ' + p.title)}`;
+      }
+
+      function closeModal() {
+        document.getElementById('propertyModal').classList.add('hidden');
+        document.getElementById('propertyModal').classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      function nextImage() {
+        if (!currentProperty || !currentProperty.images.length) return;
+        currentImageIndex = (currentImageIndex + 1) % currentProperty.images.length;
+        document.getElementById('modalImage').src = currentProperty.images[currentImageIndex];
+      }
+
+      function prevImage() {
+        if (!currentProperty || !currentProperty.images.length) return;
+        currentImageIndex = (currentImageIndex - 1 + currentProperty.images.length) % currentProperty.images.length;
+        document.getElementById('modalImage').src = currentProperty.images[currentImageIndex];
+      }
+
+      // ---------- ADMIN PANEL ----------
+      function openAdmin() {
+        document.getElementById('adminPanel').classList.remove('hidden');
+        document.getElementById('adminPanel').classList.add('flex');
+      }
+
+      function closeAdmin() {
+        document.getElementById('adminPanel').classList.add('hidden');
+        document.getElementById('adminPanel').classList.remove('flex');
+      }
+
+      function addNewProperty() {
+        const title = document.getElementById('a_title').value.trim();
+        const deal = document.getElementById('a_deal').value;
+        const type = document.getElementById('a_type').value;
+        const rooms = parseInt(document.getElementById('a_rooms').value);
+        const price = document.getElementById('a_price').value.trim();
+        const area = document.getElementById('a_area').value.trim();
+        const floor = document.getElementById('a_floor').value.trim();
+        const description = document.getElementById('a_description').value.trim();
+
+        if (!title || !price || isNaN(rooms)) {
+          alert('Užpildykite pavadinimą, kainą ir kambarių skaičių!');
+          return;
+        }
+
+        const newProp = {
+          id: Date.now(), // unikalus ID
+          title,
+          description: description || 'Aprašymas nerastas',
+          area: area || '—',
+          rooms,
+          floor: floor || '—',
+          price,
+          deal,
+          type,
+          images: ['https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800&auto=format'] // placeholder
+        };
+        properties.push(newProp);
+        renderProperties(properties); // atvaizduojame visus su nauju
+        closeAdmin();
+        // Išvalyti formą
+        document.getElementById('a_title').value = '';
+        document.getElementById('a_rooms').value = '';
+        document.getElementById('a_price').value = '';
+        document.getElementById('a_area').value = '';
+        document.getElementById('a_floor').value = '';
+        document.getElementById('a_description').value = '';
+      }
+
+      // ---------- MOBILUS MENIU ----------
+      function toggleMobileMenu() {
+        const menu = document.getElementById('mobileMenu');
+        const btn = document.getElementById('menuBtn');
+        const expanded = btn.getAttribute('aria-expanded') === 'true' ? false : true;
+        menu.classList.toggle('hidden');
+        btn.setAttribute('aria-expanded', expanded);
+      }
+
+      // ---------- INIT ----------
+      window.addEventListener('DOMContentLoaded', function() {
+        // Pradinis atvaizdavimas
+        renderProperties();
+
+        // Filtravimo mygtukas
+        document.getElementById('filterBtn').addEventListener('click', filterProperties);
+
+        // Delegacija paspaudimams ant "Peržiūrėti" mygtukų
+        document.getElementById('propertyGrid').addEventListener('click', function(e) {
+          const btn = e.target.closest('.view-btn');
+          if (btn) {
+            const id = btn.getAttribute('data-id');
+            if (id) openModal(id);
+          }
+        });
+
+        // Modal controls
+        document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+        document.getElementById('prevImgBtn').addEventListener('click', prevImage);
+        document.getElementById('nextImgBtn').addEventListener('click', nextImage);
+        // Uždaryti paspaudus foną
+        document.getElementById('propertyModal').addEventListener('click', function(e) {
+          if (e.target === this) closeModal();
+        });
+
+        // Admin panel
+        document.getElementById('adminBtn').addEventListener('click', openAdmin);
+        document.getElementById('closeAdminBtn').addEventListener('click', closeAdmin);
+        document.getElementById('addPropertyBtn').addEventListener('click', addNewProperty);
+
+        // Mobile menu
+        document.getElementById('menuBtn').addEventListener('click', toggleMobileMenu);
+
+        // Užverti meniu paspaudus nuorodą (mobiliam)
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+          link.addEventListener('click', function() {
+            document.getElementById('mobileMenu').classList.add('hidden');
+            document.getElementById('menuBtn').setAttribute('aria-expanded', 'false');
+          });
+        });
+
+        // ESC klavišas uždaryti modalą
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape') {
+            if (!document.getElementById('propertyModal').classList.contains('hidden')) {
+              closeModal();
+            }
+            if (!document.getElementById('adminPanel').classList.contains('hidden')) {
+              closeAdmin();
+            }
+          }
+        });
+      });
+
+    })();
+  </script>
+</body>
+</html>
